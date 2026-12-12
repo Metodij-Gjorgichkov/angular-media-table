@@ -1,3 +1,121 @@
 {
-  "entries": []
+  "entries": [
+    {
+      "id": "1",
+      "kind": "image",
+      "title": "Mountain lake at sunrise",
+      "owner": "Anna Weber",
+      "updatedAt": "2026-12-10T08:15:00Z",
+      "url": "https://picsum.photos/id/1015/1200/800",
+      "alt": "A calm mountain lake surrounded by forest",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "id": "2",
+      "kind": "video",
+      "title": "Product teaser – spring campaign",
+      "owner": "Jonas Becker",
+      "updatedAt": "2026-12-09T14:40:00Z",
+      "url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+      "posterUrl": "https://picsum.photos/id/106/640/360",
+      "durationSeconds": 5
+    },
+    {
+      "id": "3",
+      "kind": "text",
+      "title": "Release notes v2.4",
+      "owner": "Lea Fischer",
+      "updatedAt": "2026-12-08T11:05:00Z",
+      "body": "Version 2.4 improves upload speed for large files and fixes an issue where thumbnails were not generated for portrait images."
+    },
+    {
+      "id": "4",
+      "kind": "file",
+      "title": "Brand guidelines",
+      "owner": "Anna Weber",
+      "updatedAt": "2026-12-07T16:20:00Z",
+      "url": "/samples/brand-guidelines.pdf",
+      "fileName": "brand-guidelines.pdf",
+      "mimeType": "application/pdf"
+    },
+    {
+      "id": "5",
+      "kind": "image",
+      "title": "Office rooftop terrace",
+      "owner": "Max Schulz",
+      "updatedAt": "2026-12-05T09:30:00Z",
+      "url": "https://picsum.photos/id/1080/800/1200",
+      "alt": "Close-up of fresh strawberries in a bowl, shot from above",
+      "width": 800,
+      "height": 1200
+    },
+    {
+      "id": "6",
+      "kind": "video",
+      "title": "Team event recap",
+      "owner": "Lea Fischer",
+      "updatedAt": "2026-12-03T17:45:00Z",
+      "url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+      "posterUrl": "https://picsum.photos/id/1062/640/360",
+      "durationSeconds": 6
+    },
+    {
+      "id": "7",
+      "kind": "text",
+      "title": "Meeting note",
+      "owner": "Jonas Becker",
+      "updatedAt": "2026-12-02T10:00:00Z",
+      "body": "Agreed to move the launch to January. Anna prepares the assets."
+    },
+    {
+      "id": "8",
+      "kind": "file",
+      "title": "Q4 sales export",
+      "owner": "Max Schulz",
+      "updatedAt": "2026-11-28T13:10:00Z",
+      "url": "/samples/q4-sales.csv",
+      "fileName": "q4-sales.csv",
+      "mimeType": "text/csv"
+    },
+    {
+      "id": "9",
+      "kind": "image",
+      "title": "Archived banner (missing source)",
+      "owner": "Anna Weber",
+      "updatedAt": "2026-11-20T15:00:00Z",
+      "url": "https://example/archive/banner.jpg",
+      "alt": "Old homepage banner",
+      "width": 1600,
+      "height": 400
+    },
+    {
+      "id": "10",
+      "kind": "video",
+      "title": "Animation test – rabbit",
+      "owner": "Max Schulz",
+      "updatedAt": "2026-11-15T12:25:00Z",
+      "url": "https://mdn.github.io/learning-area/html/multimedia-and-embedding/video-and-audio-content/rabbit320.mp4",
+      "posterUrl": "https://picsum.photos/id/1025/640/360",
+      "durationSeconds": 8
+    },
+    {
+      "id": "11",
+      "kind": "text",
+      "title": "Accessibility checklist",
+      "owner": "Lea Fischer",
+      "updatedAt": "2026-11-10T08:50:00Z",
+      "body": "Every image needs alt text. Videos need a poster and must not autoplay."
+    },
+    {
+      "id": "12",
+      "kind": "file",
+      "title": "Contract template",
+      "owner": "Jonas Becker",
+      "updatedAt": "2026-10-30T09:05:00Z",
+      "url": "/samples/contract-template.docx",
+      "fileName": "contract-template.docx",
+      "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    }
+  ]
 }
