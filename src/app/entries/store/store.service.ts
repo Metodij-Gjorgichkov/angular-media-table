@@ -1,10 +1,12 @@
 import { computed, inject, Service, signal } from '@angular/core';
 import { ApiService } from '../api/api.service';
 import { Entry } from '../model/model';
+import { ErrorToastService } from '../../core/errors/error-toast.service';
 
 @Service()
 export class StoreService {
   private readonly api = inject(ApiService);
+  private readonly errorToast = inject(ErrorToastService)
 
   private readonly _entries = signal<Entry[]>([]);
   private readonly _loading = signal<boolean>(false);
@@ -26,8 +28,9 @@ export class StoreService {
         this._entries.set(entries)
         this._loading.set(false)
       },
-      error: () => {
+      error: (err) => {
         this._error.set('Entries could not be loaded. Try again.');
+        this.errorToast.show(err);
         this._loading.set(false)
       },
     })
