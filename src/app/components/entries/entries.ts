@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { StoreService } from './store/store.service';
-import { EntriesTable } from './entries-table/entries-table';
+import { EntriesTable } from './ui/entries-table/entries-table';
 
 @Component({
   imports: [EntriesTable],
