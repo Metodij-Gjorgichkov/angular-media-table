@@ -1,19 +1,4 @@
 <div class="main-container">
   <app-header></app-header>
-
-  @if (store.loading()) {
-    <p>Loading entries…</p>
-  } @else if (store.error(); as error) {
-    <p role="alert">{{ error }}</p>
-    <button type="button" (click)="store.load()">Try again</button>
-  } @else if (store.isEmpty()) {
-    <p>No entries yet.</p>
-  } @else {
-    <ul>
-      @for (entry of store.entries(); track entry.id) {
-        <li>{{ entry.kind }} – {{ entry.title }}</li>
-      }
-    </ul>
-  }
-
+  <app-entries></app-entries>
 </div>
