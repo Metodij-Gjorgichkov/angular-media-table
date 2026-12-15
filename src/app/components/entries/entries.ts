@@ -1,15 +1,23 @@
 import { Component, inject } from '@angular/core';
 import { StoreService } from './store/store.service';
 import { EntriesTable } from './ui/entries-table/entries-table';
+import { EntriesCards } from './ui/entries-cards/entries-cards';
+import { EntriesSearch } from './ui/entries-search/entries-search';
+import { LayoutService } from '../../core/layout/layout.service';
 
 @Component({
-  imports: [EntriesTable],
+  imports: [EntriesTable, EntriesCards, EntriesSearch],
   selector: 'app-entries',
   styleUrl: './entries.css',
   templateUrl: './entries.html',
 })
 export class Entries {
   protected readonly store = inject(StoreService);
+  protected readonly layout = inject(LayoutService)
+
+  protected onSearch(query: string): void {
+    this.store.filterBy(query);
+  }
 
   constructor() {
     this.store.load();

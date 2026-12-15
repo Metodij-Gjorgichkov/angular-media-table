@@ -1,14 +1,21 @@
+<div class="search-bar d-flex align-items-center gap-2">
+  <app-entries-search (search)="onSearch($event)" />
+  <!--TODO: add filter by date(asc/desc)-->
+</div>
+
 @if (store.loading()) {
   <p>Loading entries…</p>
 } @else if (store.error(); as error) {
   <p role="alert">{{ error }}</p>
   <button type="button" (click)="store.load()">Try again</button>
+} @else if (store.noResults()) {
+  <p>No entries match "{{ store.query() }}".</p>
 } @else if (store.isEmpty()) {
   <p>No entries yet.</p>
+} @else if (layout.isNarrow()) {
+  <app-entries-cards [entries]="store.entries()" />
 } @else {
   <ul>
-    <app-entries-table
-      [entries]="store.entries()"
-    />
+    <app-entries-table [entries]="store.entries()" />
   </ul>
 }

@@ -1,0 +1,16 @@
+@let e = entry();
+
+@switch (e.kind) {
+  @case ('image') {
+    <app-image-preview [entry]="e" />
+  }
+  @case ('video') {
+    <app-video-preview [entry]="e" />
+  }
+  @case ('text') {
+    <app-text-preview [entry]="e" />
+  }
+  @case ('file') {
+    <app-file-preview [entry]="e" />s
+  }
+}

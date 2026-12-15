@@ -38,6 +38,8 @@ html {
   --space-6: 2rem;
   --space-7: 2.5rem;
   --space-8: 3rem;
+
+  --color-border-accent: #a7dea5;
 }
 
 /* PADDING */
@@ -75,6 +77,9 @@ html {
 .py-4 { padding-block: var(--space-4); }
 .py-5 { padding-block: var(--space-5); }
 
+/* BORDERS */
+.border { border: var(--space-1) solid var(--color-border-accent); }
+
 /* MARGIN */
 
 .m-1 { margin: var(--space-1); }
@@ -89,6 +94,7 @@ html {
 .mt-5 { margin-top: var(--space-5); }
 .mt-6 { margin-top: var(--space-6); }
 
+.mb-0 { margin-bottom: 0 }
 .mb-1 { margin-bottom: var(--space-1); }
 .mb-2 { margin-bottom: var(--space-2); }
 .mb-3 { margin-bottom: var(--space-3); }
@@ -119,10 +125,6 @@ html {
 
 
 /*GENERAL STYLES */
-.main-container {
-  padding-block: var(--space-5);
-  padding-inline: var(--space-5);
-}
 .d-flex {
   display: flex;
 }
@@ -139,9 +141,18 @@ html {
   justify-content: space-between;
 }
 
+.align-items-center {
+  align-items: center;
+}
 /*GENERAL STYLES */
 
 
+/*MEDIA QUERIES*/
+@media (max-width: 375px) {
+  html {
+    font-size: 14px;
+  }
+}
 .error-toast {
   --mat-snack-bar-container-color: var(--mat-sys-error-container);
   --mat-snack-bar-supporting-text-color: var(--mat-sys-on-error-container);

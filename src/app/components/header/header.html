@@ -1,5 +1,8 @@
-<header class="d-flex justify-content-between align-items-center">
-  <h1>Media table</h1>
-  <!--TODO: implement permissions component, handling viewer/editor role-->
-  <div>Viewer/Editor</div>
+<header class="d-flex justify-content-between align-items-center px-5 py-2">
+  <div class="d-flex align-items-center">
+    <h1 class="mb-0">Media {{ layout.isNarrow() ? "Cards" : "Table" }}</h1>
+    <mat-icon aria-hidden="true">favorite</mat-icon>
+  </div>
+  <!--TODO: implement permissions component, handling viewer/editor role or theme switcher-->
+  <div>Viewer | Editor</div>
 </header>

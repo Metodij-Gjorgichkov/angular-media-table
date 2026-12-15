@@ -1,0 +1,37 @@
+@if (playing()) {
+  <video
+    #player
+    [src]="entry().url"
+    [poster]="entry().posterUrl"
+    autoplay
+    playsinline
+    (play)="paused.set(false)"
+    (pause)="paused.set(true)"
+    (ended)="stop()"
+  ></video>
+
+  <button
+    type="button"
+    class="overlay"
+    [class.is-paused]="paused()"
+    (click)="togglePause(player)"
+    [attr.aria-label]="(paused() ? 'Resume video: ' : 'Pause video: ') + entry().title"
+  >
+    <span class="symbol" aria-hidden="true">{{ paused() ? '▶' : '❚❚' }}</span>
+  </button>
+
+  <button
+    type="button"
+    class="stop"
+    (click)="stop()"
+    [attr.aria-label]="'Stop video: ' + entry().title"
+  >
+    <span aria-hidden="true">✕</span>
+  </button>
+} @else {
+  <button type="button" class="poster" (click)="playing.set(true)" [attr.aria-label]="'Play video: ' + entry().title">
+    <img [src]="entry().posterUrl" alt="" loading="lazy" />
+    <span class="play" aria-hidden="true">▶</span>
+    <span class="duration">{{ duration() }}</span>
+  </button>
+}

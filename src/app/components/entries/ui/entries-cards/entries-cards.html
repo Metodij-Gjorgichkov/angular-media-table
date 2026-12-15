@@ -1,1 +1,24 @@
-<p>entries-cards works!</p>
+<ul class="cards" aria-label="Media entries">
+  @for (entry of entries(); track entry.id) {
+    <li class="card">
+      <div class="preview">
+        @if (entry.kind === 'text') {
+          <p>Text</p>
+        } @else {
+          <app-entry-preview [entry]="entry" />
+        }
+      </div>
+
+      <div class="body">
+        <h2 class="title">{{ entry.title }}</h2>
+        @if (entry.kind === 'text') {
+          <app-text-preview [entry]="entry" />
+        }
+        <p class="meta">
+          {{ entry.owner }} ·
+          <time [attr.datetime]="entry.updatedAt">{{ entry.updatedAt | date: 'dd.MM.yyyy' }}</time>
+        </p>
+      </div>
+    </li>
+  }
+</ul>

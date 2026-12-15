@@ -1,0 +1,95 @@
+:host {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+video,
+.poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: #000000;
+}
+
+video {
+  object-fit: cover;
+}
+
+.poster {
+  position: relative;
+  padding: 0;
+  border: none;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  font-size: 1.5rem;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.duration {
+  position: absolute;
+  right: var(--space-1);
+  bottom: var(--space-1);
+  padding: 0 var(--space-1);
+  border-radius: var(--space-1);
+  font-size: 0.75rem;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  color: #ffffff;
+  font-size: 1.25rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.overlay .symbol {
+  opacity: 0;
+  transition: opacity 150ms;
+}
+
+.overlay:hover .symbol,
+.overlay:focus-visible .symbol,
+.overlay.is-paused .symbol {
+  opacity: 1;
+}
+
+.stop {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+}
