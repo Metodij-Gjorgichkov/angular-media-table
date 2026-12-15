@@ -4,6 +4,7 @@
   top: 0;
   z-index: 10;
   background: var(--mat-sys-surface);
+  margin-bottom: var(--space-2);
 }
 
 header {

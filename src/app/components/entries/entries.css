@@ -1,4 +1,12 @@
-.search-bar app-entries-search {
-  flex: 1;
-  max-width: 400px;
+@media (max-width: 518px) {
+  .search-bar {
+    flex-direction: column;
+  }
+  app-entries-search {
+   order: 1
+  }
+  mat-form-field {
+    width: 100%;
+  }
+
 }

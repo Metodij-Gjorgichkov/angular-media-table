@@ -1,6 +1,6 @@
-<div class="search-bar d-flex align-items-center gap-2">
+<div class="search-bar d-flex gap-2">
   <app-entries-search (search)="onSearch($event)" />
-  <!--TODO: add filter by date(asc/desc)-->
+  <app-entries-date-dropdown/>
 </div>
 
 @if (store.loading()) {

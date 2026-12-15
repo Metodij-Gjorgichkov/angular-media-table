@@ -1,1 +1,8 @@
-<p>entries-date-dropdown works!</p>
+<mat-form-field appearance="outline" subscriptSizing="dynamic">
+  <mat-label>Sort by date</mat-label>
+  <mat-select [(value)]="selected">
+    <mat-option>None</mat-option>
+    <mat-option value="option1">Newest by date</mat-option>
+    <mat-option value="option2">Oldest by date</mat-option>
+  </mat-select>
+</mat-form-field>

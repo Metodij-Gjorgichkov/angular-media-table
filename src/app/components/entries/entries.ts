@@ -4,9 +4,10 @@ import { EntriesTable } from './ui/entries-table/entries-table';
 import { EntriesCards } from './ui/entries-cards/entries-cards';
 import { EntriesSearch } from './ui/entries-search/entries-search';
 import { LayoutService } from '../../core/layout/layout.service';
+import { EntriesDateDropdown } from './ui/entries-date-dropdown/entries-date-dropdown';
 
 @Component({
-  imports: [EntriesTable, EntriesCards, EntriesSearch],
+  imports: [EntriesTable, EntriesCards, EntriesSearch, EntriesDateDropdown],
   selector: 'app-entries',
   styleUrl: './entries.css',
   templateUrl: './entries.html',
