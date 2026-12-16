@@ -16,7 +16,7 @@ const MIN_LENGTH = 3;
 export class EntriesSearch {
   private readonly typed = new Subject<string>();
 
-  readonly search = outputFromObservable(
+  readonly queryChange = outputFromObservable(
     this.typed.pipe(
       map((value) => value.trim()),
       debounceTime(300),

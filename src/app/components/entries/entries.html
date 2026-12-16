@@ -1,5 +1,5 @@
 <div class="search-bar d-flex gap-2">
-  <app-entries-search (search)="onSearch($event)" />
+  <app-entries-search (queryChange)="onSearch($event)" />
   <app-entries-date-dropdown (sortChange)="onSort($event)" />
 </div>
 
