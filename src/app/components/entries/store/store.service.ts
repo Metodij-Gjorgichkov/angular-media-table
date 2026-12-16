@@ -1,7 +1,7 @@
 import { computed, inject, Service, signal } from '@angular/core';
-import { Observable, Subscription } from 'rxjs';
+import { Subscription } from 'rxjs';
 import { ApiService } from '../api/api.service';
-import { Entry } from '../model/model';
+import { DateSort, Entry } from '../model/model';
 import { ErrorToastService } from '../../../core/errors/error-toast.service';
 
 @Service()
@@ -13,6 +13,7 @@ export class StoreService {
   private readonly _loading = signal<boolean>(false);
   private readonly _error = signal<string | null>(null);
   private readonly _query = signal<string>('');
+  private readonly _sort = signal<DateSort>('newest');
 
   private request?: Subscription;
 
@@ -21,36 +22,24 @@ export class StoreService {
   readonly error = this._error.asReadonly();
 
   readonly query = this._query.asReadonly();
+  readonly sort = this._sort.asReadonly();
 
+  /** Nothing to show, and no search is active: there are no entries at all. */
   readonly isEmpty = computed(
     () => !this._loading() && !this._error() && !this._query() && this._entries().length === 0,
   );
-
+  /** A search is active but found nothing. */
   readonly noResults = computed(
     () => !this._loading() && !this._error() && !!this._query() && this._entries().length === 0,
   );
 
   load(): void {
-    this._query.set('');
-    this.fetch(this.api.getAll());
-  }
-
-  filterBy(query: string): void {
-    if (!query) {
-      this.load();
-      return;
-    }
-    this._query.set(query);
-    this.fetch(this.api.filter(query));
-  }
-
-  private fetch(request: Observable<Entry[]>): void {
     this.request?.unsubscribe();
 
     this._loading.set(true);
     this._error.set(null);
 
-    this.request = request.subscribe({
+    this.request = this.api.getEntries(this._query(), this._sort()).subscribe({
       next: (entries) => {
         this._entries.set(entries);
         this._loading.set(false);
@@ -61,5 +50,15 @@ export class StoreService {
         this._loading.set(false);
       },
     });
+  }
+
+  filterBy(query: string): void {
+    this._query.set(query);
+    this.load();
+  }
+
+  sortBy(sort: DateSort): void {
+    this._sort.set(sort);
+    this.load();
   }
 }

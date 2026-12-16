@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, output } from '@angular/core';
 import { MatLabel } from '@angular/material/form-field';
 import { MatFormField, MatOption, MatSelect } from '@angular/material/select';
+import { DateSort } from '../../model/model';
 
 @Component({
   imports: [MatSelect, MatOption, MatFormField, MatLabel],
@@ -9,5 +10,5 @@ import { MatFormField, MatOption, MatSelect } from '@angular/material/select';
   templateUrl: './entries-date-dropdown.html',
 })
 export class EntriesDateDropdown {
-  selected = 'option2';
+  readonly sortChange = output<DateSort>();
 }

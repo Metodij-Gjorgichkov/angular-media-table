@@ -34,3 +34,4 @@ export interface FileEntry extends BaseEntry {
 
 export type Entry = ImageEntry | VideoEntry | TextEntry | FileEntry;
 export type EntryKind = Entry['kind'];
+export type DateSort = 'newest' | 'oldest' | '';
