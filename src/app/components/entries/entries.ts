@@ -6,9 +6,10 @@ import { EntriesSearch } from './ui/entries-search/entries-search';
 import { LayoutService } from '../../core/layout/layout.service';
 import { EntriesDateDropdown } from './ui/entries-date-dropdown/entries-date-dropdown';
 import { DateSort } from './model/model';
+import { LoadingSpinner } from '../loading-spinner/loading-spinner';
 
 @Component({
-  imports: [EntriesTable, EntriesCards, EntriesSearch, EntriesDateDropdown],
+  imports: [EntriesTable, EntriesCards, EntriesSearch, EntriesDateDropdown, LoadingSpinner],
   selector: 'app-entries',
   styleUrl: './entries.css',
   templateUrl: './entries.html',

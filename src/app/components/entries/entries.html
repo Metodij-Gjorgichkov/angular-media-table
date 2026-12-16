@@ -4,7 +4,7 @@
 </div>
 
 @if (store.loading()) {
-  <p>Loading entries…</p>
+  <app-loading-spinner/>
 } @else if (store.error(); as error) {
   <p role="alert">{{ error }}</p>
   <button type="button" (click)="store.load()">Try again</button>

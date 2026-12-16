@@ -1,0 +1,13 @@
+:host {
+  display: block;
+  height: 70vh;
+  --mat-progress-spinner-active-indicator-color: var(--color-border-accent);
+}
+
+.loading-spinner {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  gap: var(--space-2);
+  padding-block: var(--space-5);
+}
