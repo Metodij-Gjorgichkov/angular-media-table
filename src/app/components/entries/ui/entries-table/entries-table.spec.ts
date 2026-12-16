@@ -12,6 +12,7 @@ describe('EntriesTable', () => {
 
     fixture = TestBed.createComponent(EntriesTable);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('entries', []);
     await fixture.whenStable();
   });
 
