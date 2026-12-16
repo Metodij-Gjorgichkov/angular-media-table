@@ -4,5 +4,8 @@
     <mat-icon aria-hidden="true">favorite</mat-icon>
   </div>
   <!--TODO: implement permissions component, handling viewer/editor role or theme switcher-->
-  <div>Viewer | Editor</div>
+  <mat-button-toggle-group name="role" [(value)]="role" aria-label="Role">
+    <mat-button-toggle value="viewer">Viewer</mat-button-toggle>
+    <mat-button-toggle value="editor" disabled>Editor</mat-button-toggle>
+  </mat-button-toggle-group>
 </header>
