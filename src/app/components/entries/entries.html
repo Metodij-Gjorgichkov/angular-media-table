@@ -15,7 +15,5 @@
 } @else if (layout.isNarrow()) {
   <app-entries-cards [entries]="store.entries()" />
 } @else {
-  <ul>
-    <app-entries-table [entries]="store.entries()" />
-  </ul>
+  <app-entries-table [entries]="store.entries()" />
 }
