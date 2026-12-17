@@ -1,59 +1,64 @@
-# MediaTable
+## Getting Started
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+The project has been created using Angular 22.x.x.
 
-## Development server
+Prerequisites
+Node.js: Version 22 or 24 is required.
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Install the project dependencies and start the application:
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+`npm start` runs two things at once:
 
-```bash
-ng generate --help
-```
+- **the app** at http://localhost:4200
+- **a small fake API** at http://localhost:3000/entries, powered by [json-server](https://github.com/typicode/json-server) with data in `mock/db.json`
 
-## Building
+To run the tests execute `npm test`.
 
-To build the project run:
+## Decisions
 
-```bash
-ng build
-```
+## Why I built it this way
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+**A fake API instead of hard-coded data.**
+I wanted the app to behave like it would with a real backend: loading, errors, searching and sorting all go through real HTTP requests. If a real API comes along, only the URL in `src/environments/` needs to change.
 
-## Running unit tests
+**Each type gets its own preview.**
+A table full of file names isn't very useful for media, so every type shows what makes sense for it:
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+- an image shows a thumbnail
+- a video shows its poster and plays right in the row
+- a text shows its first few lines
+- a file shows a badge like "PDF" and downloads on click
 
-```bash
-ng test
-```
+The same previews are used in the table and in the cards.
 
-## Running end-to-end tests
+**Cards on mobile instead of a squeezed table.**
+Five columns on a small screen are hard to read. Below 600px, the app switches to cards with the same information, so it stays readable with one hand.
 
-For end-to-end (e2e) testing, run:
+**Search that doesn't fire on every keystroke.**
+The search looks in the title and the owner. It waits until you've typed at least three letters and paused briefly, so the API isn't asked a new question on every key press. Search and sorting work together: changing one keeps the other.
 
-```bash
-ng e2e
-```
+**Simple state, no extra library.**
+All the data lives in one small service built with Angular signals. For a single list, a library like NgRx would add a lot of code without much benefit.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+**Clear feedback.**
+While loading, you see a spinner. If something goes wrong, you get a message and a "Try again" button. And the app tells you the difference between "there are no entries yet" and "your search found nothing".
 
-## Additional Resources
+**Modern Angular.**
+I used the current Angular style throughout: standalone components, signals, the new `@if`/`@for` syntax, and Angular Material for the UI parts.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## What I left out, and what I'd do next
+
+- **Creating, deleting and editing.** The Viewer/Editor switch is already in the header, but "Editor" is disabled for now. Next, I'd let editors select entries, edit and delete them, with a confirmation dialog first. In a real app, the server would also have to check who's allowed to do that; hiding a button isn't security. 
+- **Pagination.** With twelve entries, scrolling is enough. With real data, I'd load the entries page by page from the server.
+- **More tests.** Right now there are only the basic "it starts" tests. Next, I'd test the data service, the previews and the search.
+- **Dark mode.** The theme already supports it; it just needs a toggle.
+- **Searching.**
+Right now the app loads all entries at the start, but that's only because there are twelve of them. With real data, I'd never send everything to the
+browser: thousands of entries mean a slow first load, a lot of data over the
+network, and a page that gets sluggish. Instead, the server does the
+filtering and only sends back what matches. The search is already built that way, so the next step would be to load the entries page by page too.
